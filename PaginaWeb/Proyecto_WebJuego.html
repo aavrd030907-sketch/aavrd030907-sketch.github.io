@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego Educativo Pixelado</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    /* ====== Variables de colores ====== */
+    body.light {
+      --bg-section: rgba(250, 240, 255, 0.9);
+      --border-color: #ff4ecb;
+      --shadow-color: #9a6cff;
+      --title-color: #00e5ff;   /* azul eléctrico */
+      --title-shadow: #ff4ecb;  /* fucsia brillante */
+      --text-color: #2a003f;
+      --highlight-color: #ff6ec7;
+      --button-bg: #ff4ecb;
+      --button-bg-hover: #ff00aa;
+      --button-border: #00e5ff; /* azul neón */
+      --button-text: #fff;
+      --footer-color: #6d2aff;
+    }
+
+    body.dark {
+      --bg-section: rgba(42, 0, 79, 0.8);
+      --border-color: #ff0080;
+      --shadow-color: #00e5ff;
+      --title-color: #ff4ecb;   /* fucsia brillante */
+      --title-shadow: #00e5ff;  /* azul eléctrico */
+      --text-color: #ffd6ff;
+      --highlight-color: #00e5ff;
+      --button-bg: #ff0080;
+      --button-bg-hover: #ff4dbe;
+      --button-border: #00e5ff;
+      --button-text: #fff;
+      --footer-color: #ff80ff;
+    }
+
+    /* ====== Base general ====== */
+    body {
+      font-family: "Press Start 2P", monospace;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    body.light {
+      background: linear-gradient(45deg, #ffffff, #e6d6ff);
+      color: var(--text-color);
+    }
+
+    body.dark {
+      background: linear-gradient(45deg, #2a004f, #0d001a);
+      color: var(--text-color);
+    }
+
+    /* ====== Encabezado principal ====== */
+    header {
+      padding: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--title-color);
+      text-shadow: 0 0 8px var(--title-shadow), 0 0 15px var(--title-color);
+      animation: neonPulse 1.5s infinite alternate;
+    }
+
+    @keyframes neonPulse {
+      from {
+        text-shadow: 0 0 5px var(--title-shadow), 0 0 15px var(--title-color);
+      }
+      to {
+        text-shadow: 0 0 15px var(--title-shadow), 0 0 25px var(--title-color);
+      }
+    }
+
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background: var(--bg-section);
+      border: 4px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 25px;
+      box-shadow: 0px 0px 15px var(--shadow-color);
+      transition: background 0.5s, border 0.5s, box-shadow 0.5s;
+    }
+
+    /* ====== Títulos ====== */
+    h2 {
+      color: var(--title-color);
+      font-size: 14px;
+      text-shadow: 0 0 6px var(--title-shadow), 0 0 12px var(--title-color);
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-color);
+    }
+
+    img {
+      max-width: 90%;
+      border: 3px solid var(--border-color);
+      margin-top: 10px;
+      border-radius: 8px;
+      box-shadow: 0px 0px 15px var(--shadow-color);
+      transition: border 0.5s, box-shadow 0.5s;
+    }
+
+    .btn-juego {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 20px;
+      font-size: 12px;
+      color: var(--button-text);
+      background-color: var(--button-bg);
+      border: 3px solid var(--button-border);
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.3s;
+      text-shadow: 1px 1px #000;
+    }
+
+    .btn-juego:hover {
+      transform: scale(1.1);
+      background-color: var(--button-bg-hover);
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 15px;
+      font-size: 9px;
+      color: var(--footer-color);
+      text-shadow: 1px 1px #000;
+    }
+
+    /* ====== Botón Switch Tema ====== */
+    .switch-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "☀️";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: .4s;
+    }
+
+    input:checked + .slider {
+      background-color: #555;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+      content: "🌑";
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🎮 Bienvenido a Nuestro Juego Educativo Interactivo 🎮
+  </header>
+
+  <section>
+    <h2>Sobre el juego</h2>
+    <p>
+      El juego está organizado en <b>unidades</b> y <b>capacidades</b>.
+      Cada capacidad se desarrolla a través de un minijuego educativo
+      que te permite aprender y divertirte al mismo tiempo.
+    </p>
+    <img src="img/Captura de pantalla 2025-09-15 224637.png" alt="Captura del juego - Unidad I">
+  </section>
+
+  <section>
+    <h2>Unidad I</h2>
+    <p><b>Capacidad 1:</b> Reconoce los elementos que conforman la expresión musical.</p>
+    <p><b>Capacidad 2:</b> Utiliza la teoría de los colores en producciones figurativas y abstractas.</p>
+    <img src="img/Unidad 1.png" alt="Repaso teoría de colores">
+  </section>
+
+  <section>
+    <h2>Unidad II</h2>
+    <p><b>Capacidad 1:</b> Discrimina los elementos significativos del arte precolombino de las civilizaciones más importantes (Mayas, Aztecas e Incas).</p>
+    <p><b>Capacidad 2:</b> Reconoce las características de la música americana precolonial en países con influencia indígena.</p>
+    <img src="img/Unidad II.png" alt="Captura del juego - Unidad II">
+  </section>
+
+  <section>
+    <h2>Trivia</h2>
+    <p>Con la información aprendida podrás hacer la trivia y podrás responder preguntas</p>
+    <p>✔ Colores primarios, secundarios y terciarios.<br>
+       ✔ Colores cálidos y fríos.<br>
+       ✔ Elementos del arte y la música.<br>
+       ✔ Elementos significativos del arte precolombino.<br>
+       ✔ Características de la música Americana precolombina.
+    </p>
+    <img src="img/img Trivia.png" alt="Trivia educativa del juego">
+  </section>
+
+  <section>
+    <h2>¡Juega ahora!</h2>
+    <p>Con la información aprendida podrás resolver trivias y avanzar en el juego.</p>
+    <a href="https://scratch.mit.edu/projects/1208552782" target="_blank" class="btn-juego">
+      ▶ Ir a mi juego en Scratch
+    </a>
+  </section>
+
+  <footer>
+    © 2025 - Juego Educativo Interactivo | Creado en Scratch
+  </footer>
+
+  <!-- Switch Tema -->
+  <div class="switch-container">
+    <label class="switch">
+      <input type="checkbox" id="theme-toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <script>
+    const body = document.body;
+    const toggle = document.getElementById("theme-toggle");
+
+    // Cargar preferencia guardada
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      body.classList.add(savedTheme);
+      toggle.checked = savedTheme === "dark";
+    } else {
+      // Si no hay preferencia guardada, seguir el tema del dispositivo
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      body.classList.add(prefersDark ? "dark" : "light");
+      toggle.checked = prefersDark;
+    }
+
+    // Cambiar tema con switch
+    toggle.addEventListener("change", () => {
+      body.classList.toggle("dark", toggle.checked);
+      body.classList.toggle("light", !toggle.checked);
+      localStorage.setItem("theme", toggle.checked ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
